@@ -1,0 +1,8 @@
+opencv-python
+numpy
+pyttsx3
+tflite-runtime
+requests
+google-generativeai
+pyserial
+pynmea2

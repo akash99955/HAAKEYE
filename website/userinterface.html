@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Smart Glass — HAAKEYE</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --dark: #0b0f1a;
+            --darker: #070a12;
+            --mid: #141929;
+            --teal: #00d4c8;
+            --teal-dim: rgba(0, 212, 200, 0.12);
+            --teal-glow: rgba(0, 212, 200, 0.35);
+            --coral: #ff5f4b;
+            --off-white: #e8edf5;
+            --muted: #6b7a99;
+            --border: rgba(255, 255, 255, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--darker);
+            color: var(--off-white);
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            padding: 40px 20px;
+        }
+
+        .container {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 30px;
+        }
+
+        .user-card {
+            background: var(--mid);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            max-width: 500px;
+            width: 100%;
+            text-align: center;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.8rem;
+            margin-bottom: 30px;
+            background: linear-gradient(135deg, var(--teal) 0%, #7bf0e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .status-container {
+            margin: 40px 0;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 20px;
+            border: 1px solid var(--border);
+        }
+
+        .device-info {
+            color: var(--teal);
+            font-size: 1.2rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+
+        .stats-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-top: 20px;
+        }
+
+        .stat-mini {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid var(--border);
+        }
+
+        .stat-label {
+            font-size: 0.65rem;
+            color: var(--muted);
+            text-transform: uppercase;
+            margin-bottom: 5px;
+        }
+
+        .stat-val {
+            font-family: 'Syne', sans-serif;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+
+        .btn-home {
+            margin-top: 30px;
+            color: var(--muted);
+            text-decoration: none;
+            font-size: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            transition: 0.2s;
+        }
+
+        .btn-home:hover {
+            color: var(--teal);
+        }
+
+        /* Right Column Info */
+        .info-card {
+            background: rgba(255, 255, 255, 0.02);
+            border: 1px solid var(--border);
+            border-radius: 24px;
+            padding: 40px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        .info-card h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 2rem;
+            margin-bottom: 20px;
+            color: var(--off-white);
+        }
+
+        .info-card p {
+            color: var(--muted);
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 30px;
+        }
+
+        .feature-list {
+            list-style: none;
+            display: grid;
+            gap: 20px;
+        }
+
+        .feature-item {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 16px;
+            border-left: 4px solid var(--teal);
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .feature-title {
+            font-weight: bold;
+            color: var(--off-white);
+            font-size: 1.1rem;
+        }
+
+        .feature-desc {
+            color: var(--muted);
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+        
+        .header-links {
+            display: flex;
+            gap: 20px;
+            justify-content: flex-end;
+            margin-bottom: 20px;
+        }
+        
+        .header-links a {
+            color: var(--muted);
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+        }
+        
+        .header-links a:hover {
+            color: var(--teal);
+        }
+
+    </style>
+</head>
+
+<body>
+    <div style="max-width: 1000px; width: 100%; margin: 0 auto;">
+        <div class="header-links">
+            <a href="/">Home</a>
+            <a href="/admin">Admin Dashboard</a>
+        </div>
+        <div class="container">
+            <div class="left-col">
+                <div class="user-card" style="max-width: 100%;">
+                    <div class="logo">HAAKEYE</div>
+                    
+                    <div class="status-container">
+                        <div id="device-name" class="device-info">Raspberry Pi 5 - Primary</div>
+                        <div style="font-size: 0.85rem; color: var(--muted); margin-top: 5px; margin-bottom: 15px;">Your personal smart vision assistant.</div>
+                        <div id="user-device-status" style="display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border-radius: 100px; font-size: 0.8rem; font-weight: 700; background: rgba(255, 95, 75, 0.1); color: #ff5f4b; border: 1px solid rgba(255, 95, 75, 0.3);">
+                            <span id="user-device-dot" style="width: 8px; height: 8px; border-radius: 50%; background: #ff5f4b;"></span>
+                            <span id="user-device-text">OFFLINE</span>
+                        </div>
+                    </div>
+
+                    <div class="stats-row">
+                        <div class="stat-mini">
+                            <div class="stat-label">Model</div>
+                            <div class="stat-val">Alpha v2.4</div>
+                        </div>
+                        <div class="stat-mini">
+                            <div class="stat-label">Battery Level</div>
+                            <div class="stat-val" style="color: #28c840;">85%</div>
+                        </div>
+                    </div>
+
+                    <div style="margin-top: 30px;">
+                        <a href="/" class="btn-home" style="display: block;">Back to Main Web</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="right-col">
+                <!-- Smart Glass Information Panel -->
+                <div class="info-card">
+                    <h2>About Your Smart Glass</h2>
+                    <p>Designed to be your everyday intelligent companion. HAAKEYE provides real-time optical analysis and alerts, ensuring a seamless, hands-free augmented reality experience.</p>
+                    
+                    <ul class="feature-list">
+                        <li class="feature-item">
+                            <span class="feature-title">AI Object Recognition</span>
+                            <span class="feature-desc">Instantly identify objects and text around you thanks to powerful edge-computing onboard the smart glass.</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-title">Hands-Free Control</span>
+                            <span class="feature-desc">Operate your device using voice commands. Stay focused on your environment while getting the answers you need.</span>
+                        </li>
+                        <li class="feature-item">
+                            <span class="feature-title">Real-Time Connectivity</span>
+                            <span class="feature-desc">Seamless synchronization with the admin dashboard ensures your device is always monitored for optimal uptime and health.</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <script>
+        async function fetchUserDeviceStatus() {
+            try {
+                const response = await fetch('/api/device/status');
+                if (!response.ok) return;
+                const data = await response.json();
+                
+                // Fetch the primary device status
+                const device = data['rpi5_01']; 
+                if (device) {
+                    const statusElem = document.getElementById('user-device-status');
+                    const textElem = document.getElementById('user-device-text');
+                    const dotElem = document.getElementById('user-device-dot');
+                    
+                    if (device.status === 'online') {
+                        statusElem.style.background = 'rgba(40, 200, 64, 0.1)';
+                        statusElem.style.color = '#28c840';
+                        statusElem.style.borderColor = 'rgba(40, 200, 64, 0.3)';
+                        dotElem.style.background = '#28c840';
+                        dotElem.style.boxShadow = '0 0 10px #28c840';
+                        textElem.innerText = 'ONLINE';
+                    } else {
+                        statusElem.style.background = 'rgba(255, 95, 75, 0.1)';
+                        statusElem.style.color = '#ff5f4b';
+                        statusElem.style.borderColor = 'rgba(255, 95, 75, 0.3)';
+                        dotElem.style.background = '#ff5f4b';
+                        dotElem.style.boxShadow = 'none';
+                        textElem.innerText = 'OFFLINE';
+                    }
+                }
+            } catch (error) {
+                console.error('Error fetching device status:', error);
+            }
+        }
+
+        setInterval(fetchUserDeviceStatus, 5000);
+        fetchUserDeviceStatus();
+    </script>
+</body>
+
+</html>

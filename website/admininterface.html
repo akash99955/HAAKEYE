@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Interface — HAAKEYE</title>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap"
+        rel="stylesheet">
+    <style>
+        :root {
+            --dark: #0b0f1a;
+            --darker: #070a12;
+            --mid: #141929;
+            --teal: #00d4c8;
+            --teal-dim: rgba(0, 212, 200, 0.12);
+            --teal-glow: rgba(0, 212, 200, 0.35);
+            --coral: #ff5f4b;
+            --off-white: #e8edf5;
+            --muted: #6b7a99;
+            --border: rgba(255, 255, 255, 0.07);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'DM Sans', sans-serif;
+            background: var(--darker);
+            color: var(--off-white);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: var(--dark);
+            border-right: 1px solid var(--border);
+            padding: 30px;
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .logo {
+            font-family: 'Syne', sans-serif;
+            font-weight: 800;
+            font-size: 1.5rem;
+            background: linear-gradient(135deg, var(--teal) 0%, #7bf0e9 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .nav-menu {
+            list-style: none;
+        }
+
+        .nav-item {
+            margin-bottom: 10px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--muted);
+            font-size: 0.9rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            border-radius: 8px;
+            transition: 0.2s;
+        }
+
+        .nav-link.active {
+            background: var(--teal-dim);
+            color: var(--teal);
+        }
+
+        .nav-link:hover:not(.active) {
+            color: var(--off-white);
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 40px;
+            overflow-y: auto;
+        }
+
+        header {
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .control-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+        }
+
+        .card {
+            background: var(--mid);
+            border: 1px solid var(--border);
+            border-radius: 16px;
+            padding: 30px;
+        }
+
+        h2 {
+            font-family: 'Syne', sans-serif;
+            font-size: 1.2rem;
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            font-size: 0.8rem;
+            color: var(--muted);
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+
+        input,
+        select {
+            width: 100%;
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 12px;
+            color: white;
+            font-family: inherit;
+        }
+
+        .btn {
+            background: var(--teal);
+            color: var(--darker);
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: 0.2s;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--teal-glow);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 1px solid var(--border);
+            color: var(--off-white);
+        }
+    </style>
+</head>
+
+<body>
+    <div class="sidebar">
+        <div class="logo">HAAKEYE</div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="/admin" class="nav-link">Dashboard</a></li>
+            <li class="nav-item"><a href="/admin/interface" class="nav-link active">Device Config</a></li>
+            <li class="nav-item"><a href="/user" class="nav-link">User View</a></li>
+            <li class="nav-item"><a href="/" class="nav-link">Home Page</a></li>
+        </ul>
+    </div>
+
+    <div class="main-content">
+        <header>
+            <h1>Admin Interface</h1>
+        </header>
+
+        <div class="control-grid">
+            <div class="card">
+                <h2>Device Configuration</h2>
+                <div class="form-group">
+                    <label>Select Device</label>
+                    <select>
+                        <option>rpi5_01 - Raspberry Pi 5 Primary</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Detection Sensitivity</label>
+                    <input type="range" min="0" max="100" value="75">
+                </div>
+                <div class="form-group">
+                    <label>Voice Feedback Frequency</label>
+                    <select>
+                        <option>Low (Safety Only)</option>
+                        <option selected>Balanced</option>
+                        <option>High (Detailed Assistance)</option>
+                    </select>
+                </div>
+                <button class="btn">Save Settings</button>
+            </div>
+
+            <div class="card">
+                <h2>Remote Maintenance</h2>
+                <p style="color: var(--muted); font-size: 0.9rem; margin-bottom: 20px;">
+                    Send immediate software-based commands to fix issues.
+                </p>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px;">
+                    <button class="btn btn-secondary" style="width: 100%;">Restart AI Services</button>
+                    <button class="btn btn-secondary" style="width: 100%;">Push Software Updates</button>
+                    <button class="btn btn-secondary" style="width: 100%;">Restore System Settings</button>
+                    <button class="btn btn-secondary" style="width: 100%;">Restart Vision API</button>
+                </div>
+                <button class="btn" style="background: var(--coral); width: 100%; margin-top: 20px;">Emergency System
+                    Reboot</button>
+            </div>
+
+            <div class="card" style="grid-column: span 2;">
+                <h2>Advanced Diagnostics</h2>
+                <div
+                    style="background: rgba(0,0,0,0.3); padding: 20px; border-radius: 12px; font-family: monospace; font-size: 0.85rem; height: 180px; overflow-y: auto; color: #a5b4fc; line-height: 1.6;">
+                    <div style="color: #4ade80;">[10:39:01] INFO: Handshake with rpi5_01 successful.</div>
+                    <div style="color: #4ade80;">[10:39:15] INFO: OCR engine v2.0 initialized.</div>
+                    <div style="color: #facc15;">[10:39:42] WARN: Memory usage exceeding 75%. GC triggered.</div>
+                    <div style="color: #f87171;">[10:40:05] ERROR: GPS location timeout. Signal interference?</div>
+                    <div>[10:40:12] DEBUG: Heartbeat received from device.</div>
+                    <div style="color: #4ade80;">[10:40:45] INFO: Telemetry sync complete.</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
